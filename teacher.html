@@ -129,28 +129,39 @@
       justify-content: space-between;
     }
 
+    /* FULL-BLEED CURRENT CALL BOX */
     .current-call-box {
       position: relative;
       overflow: hidden;
       background: var(--bg-subtle);
-      border: 3px solid #1e293b;
+      border: 3.5px solid #1e293b;
       border-radius: 14px;
-      padding: 0.9rem;
+      padding: 0;
       text-align: center;
       margin-bottom: 0.85rem;
-      min-height: 295px;
+      width: 100%;
+      aspect-ratio: 1 / 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.55rem;
       transition: background 0.2s ease, border-color 0.2s ease;
     }
 
     .current-call-box.wild-active {
       background: #fefce8;
       border-color: #eab308;
-      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.25);
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.35);
+    }
+
+    #current-call-content {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
     }
 
     /* AUTO-CALL COUNTDOWN BAR */
@@ -159,9 +170,10 @@
       bottom: 0;
       left: 0;
       right: 0;
-      height: 7px;
-      background: rgba(148, 163, 184, 0.25);
+      height: 8px;
+      background: rgba(15, 23, 42, 0.3);
       display: none;
+      z-index: 4;
     }
 
     .auto-progress-track.active {
@@ -171,18 +183,26 @@
     .auto-progress-fill {
       height: 100%;
       width: 100%;
-      background: linear-gradient(90deg, #16a34a, #2563eb);
+      background: linear-gradient(90deg, #22c55e, #3b82f6);
       transform-origin: left center;
     }
 
     .call-letter-badge {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
       display: inline-block;
-      padding: 0.2rem 1rem;
+      padding: 0.22rem 1.05rem;
       border-radius: 999px;
-      font-size: 1.4rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: #fff;
       background: var(--primary);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
     }
 
     .call-letter-badge.col-B { background: #dc2626; }
@@ -193,22 +213,22 @@
     .call-letter-badge.col-WILD {
       background: linear-gradient(135deg, #f59e0b, #eab308);
       color: #1e293b;
-      border: 2px solid #b45309;
+      border: 2.5px solid #1e293b;
     }
 
     .current-call-img {
-      width: 215px;
-      height: 215px;
-      object-fit: contain;
-      border-radius: 10px;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
       background: #fff;
-      border: 2px solid var(--border-color);
-      padding: 4px;
     }
 
     .current-call-text {
-      font-size: 1.4rem;
+      font-size: 1.85rem;
       font-weight: 700;
+      padding: 3.2rem 1rem 1rem;
+      line-height: 1.2;
     }
 
     .caller-controls {
@@ -418,7 +438,7 @@
       font-size: 0.72rem;
       font-weight: 600;
       text-align: center;
-      padding: 2px;
+      padding: 0;
       position: relative;
     }
 
@@ -572,7 +592,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 2px;
+      padding: 0;
       font-size: 0.68rem;
       font-weight: 600;
       text-align: center;
@@ -581,7 +601,7 @@
     .verify-cell img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
     }
 
     .verify-cell.uncalled {
@@ -650,8 +670,8 @@
         </div>
 
         <div class="current-call-box" id="current-call-box">
-          <div id="current-call-content" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.55rem;">
-            <div style="color: var(--text-muted); font-weight: 600;">Press "Call Next Item" or "▶ Auto" to start!</div>
+          <div id="current-call-content">
+            <div style="color: var(--text-muted); font-weight: 600; padding: 1rem;">Press "Call Next Item" or "▶ Auto" to start!</div>
           </div>
           <div class="auto-progress-track" id="auto-progress-track">
             <div class="auto-progress-fill" id="auto-progress-fill"></div>
@@ -956,7 +976,7 @@
 
       if (calledItems.length === 0) {
         box.classList.remove("wild-active");
-        content.innerHTML = `<div style="color: var(--text-muted); font-weight: 600;">Press "Call Next Item" or "▶ Auto" to start!</div>`;
+        content.innerHTML = `<div style="color: var(--text-muted); font-weight: 600; padding: 1rem;">Press "Call Next Item" or "▶ Auto" to start!</div>`;
       } else {
         const latest = parseItem(calledItems[calledItems.length - 1]);
         const isWild = latest.col === "WILD";
