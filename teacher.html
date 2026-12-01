@@ -127,6 +127,86 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* RIGHT PANEL HEADER ALIGNED WITH 5 COLUMNS SO VERIFY SITS OVER N & G */
+    .board-header-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.55rem;
+    }
+
+    .board-header-title {
+      grid-column: 1 / 3;
+      font-size: 1.05rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .board-header-verify {
+      grid-column: 3 / 5;
+      display: flex;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .board-header-verify input {
+      width: 100%;
+      min-width: 0;
+      padding: 0.34rem 0.5rem;
+      border: 1.5px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: var(--bg-subtle);
+    }
+
+    .board-header-verify input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .board-header-verify .btn {
+      padding: 0.34rem 0.7rem;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    .board-header-sub {
+      grid-column: 5 / 6;
+      text-align: right;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .verifier-result {
+      margin-bottom: 0.55rem;
+      padding: 0.42rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: none;
+      text-align: center;
+    }
+
+    .verifier-result.valid {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1.5px solid #86efac;
+    }
+
+    .verifier-result.invalid {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1.5px solid #fca5a5;
     }
 
     /* FULL-BLEED CURRENT CALL BOX */
@@ -459,47 +539,6 @@
       object-fit: cover;
     }
 
-    /* CARD VERIFIER */
-    .verifier-row {
-      display: flex;
-      gap: 0.45rem;
-      margin-top: 0.85rem;
-      padding-top: 0.85rem;
-      border-top: 1.5px solid var(--border-color);
-    }
-
-    .verifier-row input {
-      flex: 1;
-      padding: 0.45rem 0.65rem;
-      border: 1.5px solid var(--border-color);
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .verifier-result {
-      margin-top: 0.55rem;
-      padding: 0.55rem 0.75rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      display: none;
-    }
-
-    .verifier-result.valid {
-      display: block;
-      background: #dcfce7;
-      color: #166534;
-      border: 1.5px solid #86efac;
-    }
-
-    .verifier-result.invalid {
-      display: block;
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1.5px solid #fca5a5;
-    }
-
     /* VERIFIED CARD MODAL */
     .verify-modal-backdrop {
       display: none;
@@ -713,20 +752,19 @@
             <button class="btn btn-danger" id="btn-reset-game">New Game</button>
           </div>
         </div>
-
-        <div class="verifier-row">
-          <input type="number" id="verify-card-input" placeholder="Student Card # (e.g. 4821)" min="1000" max="9999" />
-          <button class="btn btn-primary" id="btn-verify-card">Verify</button>
-        </div>
-        <div class="verifier-result" id="verifier-result"></div>
       </div>
 
       <!-- RIGHT: CALLED ITEMS BOARD -->
       <div class="panel">
-        <div class="panel-title">
-          <span>Called Items Board</span>
-          <span style="color: var(--text-muted); font-size: 0.82rem;">Grouped by B - I - N - G - O</span>
+        <div class="board-header-grid">
+          <div class="board-header-title">Called Items Board</div>
+          <div class="board-header-verify">
+            <input type="number" id="verify-card-input" placeholder="Card # (e.g. 4821)" min="1000" max="9999" />
+            <button class="btn btn-primary" id="btn-verify-card">Verify</button>
+          </div>
+          <div class="board-header-sub">B - I - N - G - O</div>
         </div>
+        <div class="verifier-result" id="verifier-result"></div>
 
         <div class="called-board-grid">
           <div class="called-col" data-col="B">
@@ -1163,6 +1201,38 @@
       backdrop.classList.add("open");
     }
 
+    function verifyStudentCard() {
+      stopAutoCall();
+      const id = Number(document.getElementById("verify-card-input").value);
+      const resEl = document.getElementById("verifier-result");
+      if (!id || id < 1000 || id > 9999) {
+        resEl.className = "verifier-result invalid";
+        resEl.textContent = "Enter a valid 4-digit Card # (1000–9999).";
+        return;
+      }
+      const grid = generateCardGrid(id);
+      const calledSet = new Set(calledItems);
+      const pat = BINGO_PATTERNS[patternKey] || BINGO_PATTERNS.standard;
+
+      const winningIndices = new Set();
+      pat.lines.forEach(line => {
+        if (line.every(idx => grid[idx].isFree || calledSet.has(grid[idx].raw))) {
+          line.forEach(idx => winningIndices.add(idx));
+        }
+      });
+
+      const hasWin = winningIndices.size > 0;
+      if (hasWin) {
+        resEl.className = "verifier-result valid";
+        resEl.textContent = `VERIFIED WINNER! Card #${id} has ${pat.name}.`;
+      } else {
+        resEl.className = "verifier-result invalid";
+        resEl.textContent = `Not a valid ${pat.name} yet on Card #${id}.`;
+      }
+
+      showVerifiedCardModal(id, grid, calledSet, pat, winningIndices);
+    }
+
     document.getElementById("btn-call-next").addEventListener("click", () => {
       callNextItem();
       if (autoRunning) resetAutoDeadline();
@@ -1224,36 +1294,10 @@
       });
     });
 
-    document.getElementById("btn-verify-card").addEventListener("click", () => {
-      stopAutoCall();
-      const id = Number(document.getElementById("verify-card-input").value);
-      const resEl = document.getElementById("verifier-result");
-      if (!id || id < 1000 || id > 9999) {
-        resEl.className = "verifier-result invalid";
-        resEl.textContent = "Enter a valid 4-digit Card # (1000–9999).";
-        return;
-      }
-      const grid = generateCardGrid(id);
-      const calledSet = new Set(calledItems);
-      const pat = BINGO_PATTERNS[patternKey] || BINGO_PATTERNS.standard;
+    document.getElementById("btn-verify-card").addEventListener("click", verifyStudentCard);
 
-      const winningIndices = new Set();
-      pat.lines.forEach(line => {
-        if (line.every(idx => grid[idx].isFree || calledSet.has(grid[idx].raw))) {
-          line.forEach(idx => winningIndices.add(idx));
-        }
-      });
-
-      const hasWin = winningIndices.size > 0;
-      if (hasWin) {
-        resEl.className = "verifier-result valid";
-        resEl.textContent = `VERIFIED WINNER! Card #${id} has ${pat.name}.`;
-      } else {
-        resEl.className = "verifier-result invalid";
-        resEl.textContent = `Not a valid ${pat.name} yet on Card #${id}.`;
-      }
-
-      showVerifiedCardModal(id, grid, calledSet, pat, winningIndices);
+    document.getElementById("verify-card-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyStudentCard();
     });
 
     document.getElementById("btn-close-verify-modal").addEventListener("click", () => {
