@@ -96,8 +96,8 @@
     .btn-danger:hover { background: #fee2e2; }
 
     .btn-lg {
-      padding: 0.8rem 1.4rem;
-      font-size: 1.15rem;
+      padding: 0.72rem 1.3rem;
+      font-size: 1.1rem;
       border-radius: 10px;
     }
 
@@ -112,36 +112,37 @@
       .teacher-grid { grid-template-columns: 1fr; }
     }
 
-    .right-column-stack {
+    .left-column-stack {
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.75rem;
     }
 
     .panel {
       background: var(--bg-card);
       border: 2px solid var(--border-color);
       border-radius: var(--radius);
-      padding: 1rem;
+      padding: 0.95rem;
       box-shadow: var(--shadow-sm);
     }
 
     .panel-title {
       font-size: 1.05rem;
       font-weight: 700;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.55rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
     }
 
-    /* HORIZONTAL CURRENT PRIZE -> [EMPTY BOX] BAR */
+    /* CURRENT PRIZE -> [SQUARE TILE BOX] OVER TEACHER CALLER */
     .prize-panel {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 0.85rem;
-      padding: 0.65rem 1rem;
+      padding: 0.6rem 0.95rem;
     }
 
     .prize-label {
@@ -155,8 +156,10 @@
     }
 
     .prize-overlay-zone {
-      flex: 1;
-      height: 110px;
+      width: 96px;
+      height: 96px;
+      aspect-ratio: 1 / 1;
+      flex: 0 0 96px;
       background: #ffffff;
       border: 2.5px dashed #cbd5e1;
       border-radius: 10px;
@@ -281,7 +284,7 @@
       border-radius: 14px;
       padding: 0;
       text-align: center;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.75rem;
       width: 100%;
       aspect-ratio: 1 / 1;
       display: flex;
@@ -367,7 +370,7 @@
     .caller-controls {
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.5rem;
     }
 
     /* AUTO-CALL CONTROL BAR */
@@ -378,12 +381,12 @@
       gap: 0.45rem;
       background: var(--bg-subtle);
       border: 1.5px solid var(--border-color);
-      padding: 0.42rem 0.55rem;
+      padding: 0.4rem 0.55rem;
       border-radius: 9px;
     }
 
     .auto-call-bar .btn {
-      padding: 0.42rem 0.75rem;
+      padding: 0.4rem 0.75rem;
       font-size: 0.88rem;
       white-space: nowrap;
     }
@@ -513,12 +516,12 @@
     .called-col[data-col="O"] .called-col-header { background: #7c3aed; }
 
     .called-col-list {
-      padding: 0.38rem;
+      padding: 0.4rem;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      grid-template-rows: repeat(8, minmax(43px, 1fr));
-      gap: 0.32rem;
-      min-height: 385px;
+      grid-template-rows: repeat(8, minmax(56px, 1fr));
+      gap: 0.35rem;
+      min-height: 495px;
       align-content: start;
     }
 
@@ -704,110 +707,110 @@
 <body>
   <main>
     <div class="teacher-grid">
-      <!-- LEFT: CALLER CONTROLS -->
-      <div class="panel">
-        <div class="panel-title">
-          <span>Teacher Caller</span>
-          <span id="call-counter" style="color: var(--text-muted); font-size: 0.85rem;">0 / 75 Called</span>
+      <!-- LEFT: CURRENT PRIZE + CALLER CONTROLS -->
+      <div class="left-column-stack">
+        <!-- CURRENT PRIZE OVER TEACHER CALLER (SQUARE TILE OVERLAY BOX) -->
+        <div class="panel prize-panel">
+          <div class="prize-label">🏆 Current Prize ➔</div>
+          <div class="prize-overlay-zone" aria-label="Current Prize Tile Overlay Area"></div>
         </div>
 
-        <div class="current-call-box" id="current-call-box">
-          <div id="current-call-content">
-            <div style="color: var(--text-muted); font-weight: 600; padding: 1rem;">Press "Call Next Item" or "▶ Auto" to start!</div>
+        <!-- CALLER CONTROLS -->
+        <div class="panel">
+          <div class="panel-title">
+            <span>Teacher Caller</span>
+            <span id="call-counter" style="color: var(--text-muted); font-size: 0.85rem;">0 / 75 Called</span>
           </div>
-          <div class="auto-progress-track" id="auto-progress-track">
-            <div class="auto-progress-fill" id="auto-progress-fill"></div>
-          </div>
-        </div>
 
-        <div class="caller-controls">
-          <button class="btn btn-primary btn-lg" id="btn-call-next">Call Next Item</button>
-
-          <!-- AUTO-CALL CONTROLS -->
-          <div class="auto-call-bar">
-            <button class="btn btn-success" id="btn-auto-toggle" title="Automatically advance calls">▶ Auto</button>
-            <div class="interval-control" title="Seconds between calls">
-              <button type="button" class="step-btn" id="btn-sec-down" aria-label="Decrease seconds">−</button>
-              <input type="number" id="auto-seconds-input" value="7" min="1" max="120" aria-label="Seconds per call" />
-              <span>sec</span>
-              <button type="button" class="step-btn" id="btn-sec-up" aria-label="Increase seconds">+</button>
+          <div class="current-call-box" id="current-call-box">
+            <div id="current-call-content">
+              <div style="color: var(--text-muted); font-weight: 600; padding: 1rem;">Press "Call Next Item" or "▶ Auto" to start!</div>
             </div>
-            <span class="auto-countdown-pill" id="auto-countdown-label">Off</span>
+            <div class="auto-progress-track" id="auto-progress-track">
+              <div class="auto-progress-fill" id="auto-progress-fill"></div>
+            </div>
           </div>
 
-          <div class="caller-sub-row">
-            <button class="btn" id="btn-undo-call">Undo Last</button>
-            <button class="btn btn-danger" id="btn-reset-game">New Game</button>
+          <div class="caller-controls">
+            <button class="btn btn-primary btn-lg" id="btn-call-next">Call Next Item</button>
+
+            <!-- AUTO-CALL CONTROLS -->
+            <div class="auto-call-bar">
+              <button class="btn btn-success" id="btn-auto-toggle" title="Automatically advance calls">▶ Auto</button>
+              <div class="interval-control" title="Seconds between calls">
+                <button type="button" class="step-btn" id="btn-sec-down" aria-label="Decrease seconds">−</button>
+                <input type="number" id="auto-seconds-input" value="7" min="1" max="120" aria-label="Seconds per call" />
+                <span>sec</span>
+                <button type="button" class="step-btn" id="btn-sec-up" aria-label="Increase seconds">+</button>
+              </div>
+              <span class="auto-countdown-pill" id="auto-countdown-label">Off</span>
+            </div>
+
+            <div class="caller-sub-row">
+              <button class="btn" id="btn-undo-call">Undo Last</button>
+              <button class="btn btn-danger" id="btn-reset-game">New Game</button>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- RIGHT: CURRENT PRIZE -> [EMPTY BOX] + CALLED ITEMS BOARD -->
-      <div class="right-column-stack">
-        <!-- CURRENT PRIZE HORIZONTAL OVERLAY BAR -->
-        <div class="panel prize-panel">
-          <div class="prize-label">🏆 Current Prize ➔</div>
-          <div class="prize-overlay-zone" aria-label="Current Prize Overlay Area"></div>
-        </div>
+      <!-- RIGHT: CALLED ITEMS BOARD -->
+      <div class="panel">
+        <div class="board-header-grid">
+          <div class="board-header-title">Called Items</div>
 
-        <!-- CALLED ITEMS BOARD -->
-        <div class="panel">
-          <div class="board-header-grid">
-            <div class="board-header-title">Called Items</div>
-
-            <!-- VERIFY OVER I & N -->
-            <div class="board-header-verify">
-              <input type="number" id="verify-card-input" placeholder="Card #" min="1000" max="9999" />
-              <button class="btn btn-primary" id="btn-verify-card">Verify</button>
-            </div>
-
-            <!-- TYPE OF GAME OVER G & O -->
-            <div class="board-header-pattern" title="Select Winning Pattern">
-              <div class="pattern-mini-diagram" id="teacher-pattern-diagram"></div>
-              <select id="teacher-pattern-select" aria-label="Winning Pattern">
-                <option value="standard">Standard (5 in a Row)</option>
-                <option value="corners">Four Corners</option>
-                <option value="stamp">Postage Stamp (2×2)</option>
-                <option value="letterX">Letter X</option>
-                <option value="plus">Plus Sign (+)</option>
-                <option value="frame">Picture Frame</option>
-                <option value="blackout">Blackout (Coverall)</option>
-              </select>
-            </div>
+          <!-- VERIFY OVER I & N -->
+          <div class="board-header-verify">
+            <input type="number" id="verify-card-input" placeholder="Card #" min="1000" max="9999" />
+            <button class="btn btn-primary" id="btn-verify-card">Verify</button>
           </div>
-          <div class="verifier-result" id="verifier-result"></div>
 
-          <div class="called-board-grid">
-            <div class="called-col" data-col="B">
-              <div class="called-col-header" data-col="B" role="button" tabindex="0" title="Click to toggle column B on/off">
-                <span class="col-toggle-box">✓</span><span>B</span>
-              </div>
-              <div class="called-col-list" id="called-col-B"></div>
+          <!-- TYPE OF GAME OVER G & O -->
+          <div class="board-header-pattern" title="Select Winning Pattern">
+            <div class="pattern-mini-diagram" id="teacher-pattern-diagram"></div>
+            <select id="teacher-pattern-select" aria-label="Winning Pattern">
+              <option value="standard">Standard (5 in a Row)</option>
+              <option value="corners">Four Corners</option>
+              <option value="stamp">Postage Stamp (2×2)</option>
+              <option value="letterX">Letter X</option>
+              <option value="plus">Plus Sign (+)</option>
+              <option value="frame">Picture Frame</option>
+              <option value="blackout">Blackout (Coverall)</option>
+            </select>
+          </div>
+        </div>
+        <div class="verifier-result" id="verifier-result"></div>
+
+        <div class="called-board-grid">
+          <div class="called-col" data-col="B">
+            <div class="called-col-header" data-col="B" role="button" tabindex="0" title="Click to toggle column B on/off">
+              <span class="col-toggle-box">✓</span><span>B</span>
             </div>
-            <div class="called-col" data-col="I">
-              <div class="called-col-header" data-col="I" role="button" tabindex="0" title="Click to toggle column I on/off">
-                <span class="col-toggle-box">✓</span><span>I</span>
-              </div>
-              <div class="called-col-list" id="called-col-I"></div>
+            <div class="called-col-list" id="called-col-B"></div>
+          </div>
+          <div class="called-col" data-col="I">
+            <div class="called-col-header" data-col="I" role="button" tabindex="0" title="Click to toggle column I on/off">
+              <span class="col-toggle-box">✓</span><span>I</span>
             </div>
-            <div class="called-col" data-col="N">
-              <div class="called-col-header" data-col="N" role="button" tabindex="0" title="Click to toggle column N on/off">
-                <span class="col-toggle-box">✓</span><span>N</span>
-              </div>
-              <div class="called-col-list" id="called-col-N"></div>
+            <div class="called-col-list" id="called-col-I"></div>
+          </div>
+          <div class="called-col" data-col="N">
+            <div class="called-col-header" data-col="N" role="button" tabindex="0" title="Click to toggle column N on/off">
+              <span class="col-toggle-box">✓</span><span>N</span>
             </div>
-            <div class="called-col" data-col="G">
-              <div class="called-col-header" data-col="G" role="button" tabindex="0" title="Click to toggle column G on/off">
-                <span class="col-toggle-box">✓</span><span>G</span>
-              </div>
-              <div class="called-col-list" id="called-col-G"></div>
+            <div class="called-col-list" id="called-col-N"></div>
+          </div>
+          <div class="called-col" data-col="G">
+            <div class="called-col-header" data-col="G" role="button" tabindex="0" title="Click to toggle column G on/off">
+              <span class="col-toggle-box">✓</span><span>G</span>
             </div>
-            <div class="called-col" data-col="O">
-              <div class="called-col-header" data-col="O" role="button" tabindex="0" title="Click to toggle column O on/off">
-                <span class="col-toggle-box">✓</span><span>O</span>
-              </div>
-              <div class="called-col-list" id="called-col-O"></div>
+            <div class="called-col-list" id="called-col-G"></div>
+          </div>
+          <div class="called-col" data-col="O">
+            <div class="called-col-header" data-col="O" role="button" tabindex="0" title="Click to toggle column O on/off">
+              <span class="col-toggle-box">✓</span><span>O</span>
             </div>
+            <div class="called-col-list" id="called-col-O"></div>
           </div>
         </div>
       </div>
