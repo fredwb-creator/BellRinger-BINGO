@@ -177,7 +177,7 @@
       display: block;
     }
 
-    /* 5-COLUMN ALIGNED HEADER: B = TITLE | I & N = VERIFY | G & O = GAME TYPE */
+    /* 5-COLUMN ALIGNED HEADER: B-I = TITLE | N = VERIFY | G-O = GAME TYPE */
     .board-header-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -187,40 +187,23 @@
     }
 
     .board-header-title {
-      grid-column: 1 / 2;
-      font-size: 0.98rem;
+      grid-column: 1 / 3;
+      font-size: 1.05rem;
       font-weight: 700;
       line-height: 1.15;
     }
 
     .board-header-verify {
-      grid-column: 2 / 4;
+      grid-column: 3 / 4;
       display: flex;
-      gap: 0.3rem;
+      justify-content: center;
       align-items: center;
     }
 
-    .board-header-verify input {
-      width: 100%;
-      min-width: 0;
-      padding: 0.36rem 0.45rem;
-      border: 1.5px solid var(--border-color);
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      background: var(--bg-subtle);
-      cursor: pointer;
-    }
-
-    .board-header-verify input:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: #fff;
-    }
-
     .board-header-verify .btn {
-      padding: 0.36rem 0.62rem;
-      font-size: 0.82rem;
+      width: 100%;
+      padding: 0.38rem 0.62rem;
+      font-size: 0.88rem;
       white-space: nowrap;
     }
 
@@ -262,30 +245,6 @@
       color: var(--text-main);
       outline: none;
       cursor: pointer;
-    }
-
-    .verifier-result {
-      margin-bottom: 0.55rem;
-      padding: 0.42rem 0.65rem;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      display: none;
-      text-align: center;
-    }
-
-    .verifier-result.valid {
-      display: block;
-      background: #dcfce7;
-      color: #166534;
-      border: 1.5px solid #86efac;
-    }
-
-    .verifier-result.invalid {
-      display: block;
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1.5px solid #fca5a5;
     }
 
     /* FULL-BLEED CURRENT CALL BOX */
@@ -884,9 +843,8 @@
         <div class="board-header-grid">
           <div class="board-header-title">Called Items</div>
 
-          <!-- VERIFY OVER I & N -->
+          <!-- VERIFY BUTTON OVER N COLUMN -->
           <div class="board-header-verify">
-            <input type="text" id="verify-card-input" placeholder="Card #" readonly aria-label="Card Number" />
             <button class="btn btn-primary" id="btn-verify-card">Verify</button>
           </div>
 
@@ -904,7 +862,6 @@
             </select>
           </div>
         </div>
-        <div class="verifier-result" id="verifier-result"></div>
 
         <div class="called-board-grid">
           <div class="called-col" data-col="B">
@@ -1373,8 +1330,6 @@
         slot.classList.toggle("filled", ch !== undefined);
       });
 
-      document.getElementById("verify-card-input").value = keypadDigits;
-
       const hintEl = document.getElementById("keypad-hint");
       if (errorMsg) {
         hintEl.textContent = errorMsg;
@@ -1462,8 +1417,7 @@
 
     function verifyStudentCard(cardNum) {
       stopAutoCall();
-      const id = Number(cardNum ?? document.getElementById("verify-card-input").value);
-      const resEl = document.getElementById("verifier-result");
+      const id = Number(cardNum);
       if (!id || id < 1000 || id > 9999) {
         openKeypadModal(true);
         return;
@@ -1478,15 +1432,6 @@
           line.forEach(idx => winningIndices.add(idx));
         }
       });
-
-      const hasWin = winningIndices.size > 0;
-      if (hasWin) {
-        resEl.className = "verifier-result valid";
-        resEl.textContent = `VERIFIED WINNER! Card #${id} has ${pat.name}.`;
-      } else {
-        resEl.className = "verifier-result invalid";
-        resEl.textContent = `Not a valid ${pat.name} yet on Card #${id}.`;
-      }
 
       showVerifiedCardModal(id, grid, calledSet, pat, winningIndices);
     }
@@ -1523,8 +1468,6 @@
       stopAutoCall();
       calledItems = [];
       keypadDigits = "";
-      document.getElementById("verify-card-input").value = "";
-      document.getElementById("verifier-result").style.display = "none";
       renderCallerUI();
     });
 
@@ -1547,9 +1490,8 @@
       });
     });
 
-    /* OPEN KEYPAD ON VERIFY OR CARD # INPUT CLICK */
+    /* OPEN KEYPAD ON VERIFY BUTTON CLICK */
     document.getElementById("btn-verify-card").addEventListener("click", () => openKeypadModal(true));
-    document.getElementById("verify-card-input").addEventListener("click", () => openKeypadModal(true));
 
     document.getElementById("keypad-grid").addEventListener("click", (e) => {
       const btn = e.target.closest(".keypad-btn");
