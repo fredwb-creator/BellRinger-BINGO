@@ -136,19 +136,27 @@
       gap: 0.5rem;
     }
 
-    /* CURRENT PRIZE OVERLAY PANEL */
+    /* HORIZONTAL CURRENT PRIZE -> [EMPTY BOX] BAR */
     .prize-panel {
-      padding: 0.75rem 1rem 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.65rem 1rem;
     }
 
-    .prize-panel .panel-title {
-      margin-bottom: 0.45rem;
+    .prize-label {
+      font-size: 1.15rem;
+      font-weight: 700;
       color: #92400e;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
     }
 
     .prize-overlay-zone {
-      width: 100%;
-      height: 165px;
+      flex: 1;
+      height: 110px;
       background: #ffffff;
       border: 2.5px dashed #cbd5e1;
       border-radius: 10px;
@@ -530,9 +538,9 @@
       padding: 0.38rem;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      grid-template-rows: repeat(8, minmax(38px, 1fr));
-      gap: 0.3rem;
-      min-height: 340px;
+      grid-template-rows: repeat(8, minmax(43px, 1fr));
+      gap: 0.32rem;
+      min-height: 385px;
       align-content: start;
     }
 
@@ -778,13 +786,11 @@
         </div>
       </div>
 
-      <!-- RIGHT: CURRENT PRIZE + CALLED ITEMS BOARD -->
+      <!-- RIGHT: CURRENT PRIZE -> [EMPTY BOX] + CALLED ITEMS BOARD -->
       <div class="right-column-stack">
-        <!-- CURRENT PRIZE OVERLAY AREA -->
+        <!-- CURRENT PRIZE HORIZONTAL OVERLAY BAR -->
         <div class="panel prize-panel">
-          <div class="panel-title">
-            <span>🏆 Current Prize</span>
-          </div>
+          <div class="prize-label">🏆 Current Prize ➔</div>
           <div class="prize-overlay-zone" aria-label="Current Prize Overlay Area"></div>
         </div>
 
