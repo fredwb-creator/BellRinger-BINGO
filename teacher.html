@@ -136,20 +136,24 @@
       gap: 0.5rem;
     }
 
-    /* PRIZE GRAPHIC -> [50% TRANSPARENT SQUARE TILE] OVER TEACHER CALLER */
+    /* ENLARGED PRIZE GRAPHIC SNUG AGAINST THE 96x96 QUESTION BLOCK TILE */
     .prize-panel {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.55rem 0.85rem;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.65rem;
     }
 
     .prize-banner-img {
-      height: 96px;
-      width: auto;
-      max-width: 275px;
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
+      max-width: 296px;
+      height: auto;
+      max-height: 124px;
       object-fit: contain;
+      object-position: right center;
       display: block;
     }
 
