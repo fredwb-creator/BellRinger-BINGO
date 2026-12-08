@@ -209,6 +209,7 @@
       font-size: 0.82rem;
       font-weight: 600;
       background: var(--bg-subtle);
+      cursor: pointer;
     }
 
     .board-header-verify input:focus {
@@ -564,7 +565,7 @@
       object-fit: cover;
     }
 
-    /* VERIFIED CARD MODAL */
+    /* SHARED MODAL BACKDROP */
     .verify-modal-backdrop {
       display: none;
       position: fixed;
@@ -603,6 +604,108 @@
       font-weight: 700;
     }
 
+    /* LARGE TOUCHSCREEN KEYPAD MODAL */
+    .keypad-modal {
+      max-width: 390px;
+    }
+
+    .keypad-display {
+      background: var(--bg-subtle);
+      border: 3px solid #1e293b;
+      border-radius: 12px;
+      padding: 0.65rem 0.75rem;
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+    }
+
+    .keypad-digit-slot {
+      width: 54px;
+      height: 62px;
+      border-radius: 10px;
+      background: #fff;
+      border: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .keypad-digit-slot.filled {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .keypad-hint {
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+      min-height: 1.1rem;
+    }
+
+    .keypad-hint.error {
+      color: var(--danger);
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .keypad-btn {
+      height: 62px;
+      font-size: 1.65rem;
+      font-weight: 700;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      background: #fff;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .keypad-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .keypad-btn:active {
+      transform: scale(0.96);
+    }
+
+    .keypad-btn.key-action {
+      font-size: 1.05rem;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    .keypad-btn.key-clear:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: var(--danger);
+    }
+
+    .keypad-submit-btn {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      font-size: 1.2rem;
+      border-radius: 12px;
+    }
+
+    /* VERIFIED CARD MODAL */
     .verify-modal-status {
       padding: 0.45rem 0.7rem;
       border-radius: 8px;
@@ -783,7 +886,7 @@
 
           <!-- VERIFY OVER I & N -->
           <div class="board-header-verify">
-            <input type="number" id="verify-card-input" placeholder="Card #" min="1000" max="9999" />
+            <input type="text" id="verify-card-input" placeholder="Card #" readonly aria-label="Card Number" />
             <button class="btn btn-primary" id="btn-verify-card">Verify</button>
           </div>
 
@@ -839,12 +942,51 @@
     </div>
   </main>
 
+  <!-- LARGE KEYPAD MODAL FOR CARD NUMBER ENTRY -->
+  <div class="verify-modal-backdrop" id="keypad-modal-backdrop">
+    <div class="verify-modal keypad-modal">
+      <div class="verify-modal-header">
+        <div class="verify-modal-title">Enter BINGO Card #</div>
+        <button class="btn" id="btn-close-keypad-modal">Close</button>
+      </div>
+
+      <div class="keypad-display" id="keypad-display" aria-live="polite">
+        <div class="keypad-digit-slot" data-slot="0">—</div>
+        <div class="keypad-digit-slot" data-slot="1">—</div>
+        <div class="keypad-digit-slot" data-slot="2">—</div>
+        <div class="keypad-digit-slot" data-slot="3">—</div>
+      </div>
+
+      <div class="keypad-hint" id="keypad-hint">Tap the 4-digit card number (1000–9999)</div>
+
+      <div class="keypad-grid" id="keypad-grid">
+        <button type="button" class="keypad-btn" data-key="1">1</button>
+        <button type="button" class="keypad-btn" data-key="2">2</button>
+        <button type="button" class="keypad-btn" data-key="3">3</button>
+        <button type="button" class="keypad-btn" data-key="4">4</button>
+        <button type="button" class="keypad-btn" data-key="5">5</button>
+        <button type="button" class="keypad-btn" data-key="6">6</button>
+        <button type="button" class="keypad-btn" data-key="7">7</button>
+        <button type="button" class="keypad-btn" data-key="8">8</button>
+        <button type="button" class="keypad-btn" data-key="9">9</button>
+        <button type="button" class="keypad-btn key-action key-clear" data-action="clear">Clear</button>
+        <button type="button" class="keypad-btn" data-key="0">0</button>
+        <button type="button" class="keypad-btn key-action" data-action="backspace" aria-label="Backspace">⌫</button>
+      </div>
+
+      <button type="button" class="btn btn-primary keypad-submit-btn" id="btn-keypad-submit">Verify Card</button>
+    </div>
+  </div>
+
   <!-- STUDENT CARD VERIFICATION MODAL -->
   <div class="verify-modal-backdrop" id="verify-modal-backdrop">
     <div class="verify-modal">
       <div class="verify-modal-header">
         <div class="verify-modal-title" id="verify-modal-title">Card #0000</div>
-        <button class="btn" id="btn-close-verify-modal">Close</button>
+        <div style="display: flex; gap: 0.4rem;">
+          <button class="btn btn-primary" id="btn-verify-another">New Card #</button>
+          <button class="btn" id="btn-close-verify-modal">Close</button>
+        </div>
       </div>
       <div class="verify-modal-status" id="verify-modal-status"></div>
       <div class="verify-bingo-headers">
@@ -992,6 +1134,7 @@
     let calledItems = [];
     let patternKey = "standard";
     let activeCols = new Set(["B", "I", "N", "G", "O"]);
+    let keypadDigits = "";
 
     // Auto-call state
     let autoRunning = false;
@@ -1221,6 +1364,67 @@
       }
     }
 
+    /* KEYPAD MODAL LOGIC */
+    function updateKeypadUI(errorMsg) {
+      const slots = document.querySelectorAll("#keypad-display .keypad-digit-slot");
+      slots.forEach((slot, idx) => {
+        const ch = keypadDigits[idx];
+        slot.textContent = ch !== undefined ? ch : "—";
+        slot.classList.toggle("filled", ch !== undefined);
+      });
+
+      document.getElementById("verify-card-input").value = keypadDigits;
+
+      const hintEl = document.getElementById("keypad-hint");
+      if (errorMsg) {
+        hintEl.textContent = errorMsg;
+        hintEl.classList.add("error");
+      } else {
+        hintEl.textContent = "Tap the 4-digit card number (1000–9999)";
+        hintEl.classList.remove("error");
+      }
+    }
+
+    function openKeypadModal(resetFirst = true) {
+      stopAutoCall();
+      if (resetFirst) {
+        keypadDigits = "";
+      }
+      updateKeypadUI("");
+      document.getElementById("keypad-modal-backdrop").classList.add("open");
+    }
+
+    function closeKeypadModal() {
+      document.getElementById("keypad-modal-backdrop").classList.remove("open");
+    }
+
+    function handleKeypadDigit(digit) {
+      if (keypadDigits.length >= 4) return;
+      keypadDigits += String(digit);
+      updateKeypadUI("");
+    }
+
+    function handleKeypadBackspace() {
+      if (keypadDigits.length === 0) return;
+      keypadDigits = keypadDigits.slice(0, -1);
+      updateKeypadUI("");
+    }
+
+    function handleKeypadClear() {
+      keypadDigits = "";
+      updateKeypadUI("");
+    }
+
+    function submitKeypadCard() {
+      const id = Number(keypadDigits);
+      if (keypadDigits.length !== 4 || id < 1000 || id > 9999) {
+        updateKeypadUI("Please enter a 4-digit Card # between 1000 and 9999.");
+        return;
+      }
+      closeKeypadModal();
+      verifyStudentCard(id);
+    }
+
     function showVerifiedCardModal(id, grid, calledSet, pat, winningIndices) {
       const backdrop = document.getElementById("verify-modal-backdrop");
       const titleEl = document.getElementById("verify-modal-title");
@@ -1256,13 +1460,12 @@
       backdrop.classList.add("open");
     }
 
-    function verifyStudentCard() {
+    function verifyStudentCard(cardNum) {
       stopAutoCall();
-      const id = Number(document.getElementById("verify-card-input").value);
+      const id = Number(cardNum ?? document.getElementById("verify-card-input").value);
       const resEl = document.getElementById("verifier-result");
       if (!id || id < 1000 || id > 9999) {
-        resEl.className = "verifier-result invalid";
-        resEl.textContent = "Enter a valid 4-digit Card # (1000–9999).";
+        openKeypadModal(true);
         return;
       }
       const grid = generateCardGrid(id);
@@ -1319,6 +1522,8 @@
     document.getElementById("btn-reset-game").addEventListener("click", () => {
       stopAutoCall();
       calledItems = [];
+      keypadDigits = "";
+      document.getElementById("verify-card-input").value = "";
       document.getElementById("verifier-result").style.display = "none";
       renderCallerUI();
     });
@@ -1342,10 +1547,53 @@
       });
     });
 
-    document.getElementById("btn-verify-card").addEventListener("click", verifyStudentCard);
+    /* OPEN KEYPAD ON VERIFY OR CARD # INPUT CLICK */
+    document.getElementById("btn-verify-card").addEventListener("click", () => openKeypadModal(true));
+    document.getElementById("verify-card-input").addEventListener("click", () => openKeypadModal(true));
 
-    document.getElementById("verify-card-input").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") verifyStudentCard();
+    document.getElementById("keypad-grid").addEventListener("click", (e) => {
+      const btn = e.target.closest(".keypad-btn");
+      if (!btn) return;
+      if (btn.dataset.key !== undefined) {
+        handleKeypadDigit(btn.dataset.key);
+      } else if (btn.dataset.action === "clear") {
+        handleKeypadClear();
+      } else if (btn.dataset.action === "backspace") {
+        handleKeypadBackspace();
+      }
+    });
+
+    document.getElementById("btn-keypad-submit").addEventListener("click", submitKeypadCard);
+    document.getElementById("btn-close-keypad-modal").addEventListener("click", closeKeypadModal);
+
+    document.getElementById("keypad-modal-backdrop").addEventListener("click", (e) => {
+      if (e.target === e.currentTarget) {
+        closeKeypadModal();
+      }
+    });
+
+    /* PHYSICAL KEYBOARD SUPPORT WHILE KEYPAD IS OPEN */
+    document.addEventListener("keydown", (e) => {
+      const keypadOpen = document.getElementById("keypad-modal-backdrop").classList.contains("open");
+      if (!keypadOpen) return;
+      if (/^[0-9]$/.test(e.key)) {
+        e.preventDefault();
+        handleKeypadDigit(e.key);
+      } else if (e.key === "Backspace") {
+        e.preventDefault();
+        handleKeypadBackspace();
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        closeKeypadModal();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        submitKeypadCard();
+      }
+    });
+
+    document.getElementById("btn-verify-another").addEventListener("click", () => {
+      document.getElementById("verify-modal-backdrop").classList.remove("open");
+      openKeypadModal(true);
     });
 
     document.getElementById("btn-close-verify-modal").addEventListener("click", () => {
