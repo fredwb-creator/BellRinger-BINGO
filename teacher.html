@@ -162,7 +162,7 @@
       border-radius: 10px;
     }
 
-    /* RIGHT PANEL HEADER ALIGNED WITH 5 COLUMNS SO VERIFY SITS OVER N & G */
+    /* 5-COLUMN ALIGNED HEADER: B = TITLE | I & N = VERIFY | G & O = GAME TYPE */
     .board-header-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -172,26 +172,26 @@
     }
 
     .board-header-title {
-      grid-column: 1 / 3;
-      font-size: 1.05rem;
+      grid-column: 1 / 2;
+      font-size: 0.98rem;
       font-weight: 700;
-      white-space: nowrap;
+      line-height: 1.15;
     }
 
     .board-header-verify {
-      grid-column: 3 / 5;
+      grid-column: 2 / 4;
       display: flex;
-      gap: 0.35rem;
+      gap: 0.3rem;
       align-items: center;
     }
 
     .board-header-verify input {
       width: 100%;
       min-width: 0;
-      padding: 0.34rem 0.5rem;
+      padding: 0.36rem 0.45rem;
       border: 1.5px solid var(--border-color);
       border-radius: 8px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       background: var(--bg-subtle);
     }
@@ -203,18 +203,49 @@
     }
 
     .board-header-verify .btn {
-      padding: 0.34rem 0.7rem;
-      font-size: 0.84rem;
+      padding: 0.36rem 0.62rem;
+      font-size: 0.82rem;
       white-space: nowrap;
     }
 
-    .board-header-sub {
-      grid-column: 5 / 6;
-      text-align: right;
-      color: var(--text-muted);
-      font-size: 0.76rem;
-      font-weight: 600;
-      white-space: nowrap;
+    .board-header-pattern {
+      grid-column: 4 / 6;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      padding: 0.26rem 0.45rem;
+      border-radius: 8px;
+      min-width: 0;
+    }
+
+    .pattern-mini-diagram {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.5px;
+      width: 24px;
+      height: 24px;
+      padding: 2px;
+      background: #1e293b;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .pattern-mini-diagram span { background: #e2e8f0; border-radius: 1px; }
+    .pattern-mini-diagram span.lit { background: #38bdf8; }
+    .pattern-mini-diagram span.free-dot { background: #fbbf24; }
+
+    .board-header-pattern select {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+      outline: none;
+      cursor: pointer;
     }
 
     .verifier-result {
@@ -417,90 +448,7 @@
 
     .caller-sub-row .btn { flex: 1; }
 
-    /* PATTERN SELECTOR */
-    .pattern-bar {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      background: var(--bg-subtle);
-      border: 1.5px solid var(--border-color);
-      padding: 0.45rem 0.65rem;
-      border-radius: 9px;
-      margin-bottom: 0.5rem;
-    }
-
-    .pattern-mini-diagram {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 1.5px;
-      width: 28px;
-      height: 28px;
-      padding: 2px;
-      background: #1e293b;
-      border-radius: 4px;
-      flex-shrink: 0;
-    }
-
-    .pattern-mini-diagram span { background: #e2e8f0; border-radius: 1px; }
-    .pattern-mini-diagram span.lit { background: #38bdf8; }
-    .pattern-mini-diagram span.free-dot { background: #fbbf24; }
-
-    .pattern-bar select {
-      flex: 1;
-      border: none;
-      background: transparent;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text-main);
-      outline: none;
-      cursor: pointer;
-    }
-
-    /* TARGETED COLUMN FILTER BAR */
-    .column-filter-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.35rem;
-      background: var(--bg-subtle);
-      border: 1.5px solid var(--border-color);
-      padding: 0.38rem 0.5rem;
-      border-radius: 9px;
-      margin-bottom: 0.7rem;
-    }
-
-    .col-pill {
-      flex: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.28rem;
-      padding: 0.25rem 0.4rem;
-      border-radius: 6px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1.5px solid var(--border-color);
-      background: #ffffff;
-      color: var(--text-muted);
-      user-select: none;
-      transition: all 0.15s ease;
-    }
-
-    .col-pill input {
-      accent-color: #1e293b;
-      cursor: pointer;
-      width: 13px;
-      height: 13px;
-    }
-
-    .col-pill.active[data-col="B"] { background: #fef2f2; border-color: #dc2626; color: #991b1b; }
-    .col-pill.active[data-col="I"] { background: #fff7ed; border-color: #ea580c; color: #9a3412; }
-    .col-pill.active[data-col="N"] { background: #f0fdf4; border-color: #16a34a; color: #166534; }
-    .col-pill.active[data-col="G"] { background: #eff6ff; border-color: #2563eb; color: #1e40af; }
-    .col-pill.active[data-col="O"] { background: #f5f3ff; border-color: #7c3aed; color: #5b21b6; }
-
-    /* CALLED BOARD — 2x8 GRID PER COLUMN */
+    /* CALLED BOARD — 2x8 GRID PER COLUMN WITH INTERACTIVE COLUMN HEADERS */
     .called-board-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -516,16 +464,46 @@
     }
 
     .called-col.col-disabled {
-      opacity: 0.36;
-      filter: grayscale(70%);
+      opacity: 0.42;
+      filter: grayscale(75%);
     }
 
     .called-col-header {
       color: #fff;
       font-weight: 700;
       font-size: 1.15rem;
-      text-align: center;
-      padding: 0.3rem 0;
+      padding: 0.32rem 0.45rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.38rem;
+      cursor: pointer;
+      user-select: none;
+      transition: filter 0.15s ease;
+    }
+
+    .called-col-header:hover {
+      filter: brightness(1.08);
+    }
+
+    .col-toggle-box {
+      width: 17px;
+      height: 17px;
+      border-radius: 4px;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.95);
+      color: #1e293b;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .called-col.col-disabled .col-toggle-box {
+      background: rgba(0, 0, 0, 0.25);
+      color: transparent;
     }
 
     .called-col[data-col="B"] .called-col-header { background: #dc2626; }
@@ -733,28 +711,6 @@
           <span id="call-counter" style="color: var(--text-muted); font-size: 0.85rem;">0 / 75 Called</span>
         </div>
 
-        <div class="pattern-bar">
-          <div class="pattern-mini-diagram" id="teacher-pattern-diagram"></div>
-          <select id="teacher-pattern-select" aria-label="Winning Pattern">
-            <option value="standard">Standard (5 in a Row)</option>
-            <option value="corners">Four Corners</option>
-            <option value="stamp">Postage Stamp (2×2)</option>
-            <option value="letterX">Letter X</option>
-            <option value="plus">Plus Sign (+)</option>
-            <option value="frame">Picture Frame</option>
-            <option value="blackout">Blackout (Coverall)</option>
-          </select>
-        </div>
-
-        <!-- TARGETED COLUMN CHECKBOXES -->
-        <div class="column-filter-bar" id="column-filter-bar" title="Active columns for calling">
-          <label class="col-pill active" data-col="B"><input type="checkbox" value="B" checked />B</label>
-          <label class="col-pill active" data-col="I"><input type="checkbox" value="I" checked />I</label>
-          <label class="col-pill active" data-col="N"><input type="checkbox" value="N" checked />N</label>
-          <label class="col-pill active" data-col="G"><input type="checkbox" value="G" checked />G</label>
-          <label class="col-pill active" data-col="O"><input type="checkbox" value="O" checked />O</label>
-        </div>
-
         <div class="current-call-box" id="current-call-box">
           <div id="current-call-content">
             <div style="color: var(--text-muted); font-weight: 600; padding: 1rem;">Press "Call Next Item" or "▶ Auto" to start!</div>
@@ -797,34 +753,59 @@
         <!-- CALLED ITEMS BOARD -->
         <div class="panel">
           <div class="board-header-grid">
-            <div class="board-header-title">Called Items Board</div>
+            <div class="board-header-title">Called Items</div>
+
+            <!-- VERIFY OVER I & N -->
             <div class="board-header-verify">
-              <input type="number" id="verify-card-input" placeholder="Card # (e.g. 4821)" min="1000" max="9999" />
+              <input type="number" id="verify-card-input" placeholder="Card #" min="1000" max="9999" />
               <button class="btn btn-primary" id="btn-verify-card">Verify</button>
             </div>
-            <div class="board-header-sub">B - I - N - G - O</div>
+
+            <!-- TYPE OF GAME OVER G & O -->
+            <div class="board-header-pattern" title="Select Winning Pattern">
+              <div class="pattern-mini-diagram" id="teacher-pattern-diagram"></div>
+              <select id="teacher-pattern-select" aria-label="Winning Pattern">
+                <option value="standard">Standard (5 in a Row)</option>
+                <option value="corners">Four Corners</option>
+                <option value="stamp">Postage Stamp (2×2)</option>
+                <option value="letterX">Letter X</option>
+                <option value="plus">Plus Sign (+)</option>
+                <option value="frame">Picture Frame</option>
+                <option value="blackout">Blackout (Coverall)</option>
+              </select>
+            </div>
           </div>
           <div class="verifier-result" id="verifier-result"></div>
 
           <div class="called-board-grid">
             <div class="called-col" data-col="B">
-              <div class="called-col-header">B</div>
+              <div class="called-col-header" data-col="B" role="button" tabindex="0" title="Click to toggle column B on/off">
+                <span class="col-toggle-box">✓</span><span>B</span>
+              </div>
               <div class="called-col-list" id="called-col-B"></div>
             </div>
             <div class="called-col" data-col="I">
-              <div class="called-col-header">I</div>
+              <div class="called-col-header" data-col="I" role="button" tabindex="0" title="Click to toggle column I on/off">
+                <span class="col-toggle-box">✓</span><span>I</span>
+              </div>
               <div class="called-col-list" id="called-col-I"></div>
             </div>
             <div class="called-col" data-col="N">
-              <div class="called-col-header">N</div>
+              <div class="called-col-header" data-col="N" role="button" tabindex="0" title="Click to toggle column N on/off">
+                <span class="col-toggle-box">✓</span><span>N</span>
+              </div>
               <div class="called-col-list" id="called-col-N"></div>
             </div>
             <div class="called-col" data-col="G">
-              <div class="called-col-header">G</div>
+              <div class="called-col-header" data-col="G" role="button" tabindex="0" title="Click to toggle column G on/off">
+                <span class="col-toggle-box">✓</span><span>G</span>
+              </div>
               <div class="called-col-list" id="called-col-G"></div>
             </div>
             <div class="called-col" data-col="O">
-              <div class="called-col-header">O</div>
+              <div class="called-col-header" data-col="O" role="button" tabindex="0" title="Click to toggle column O on/off">
+                <span class="col-toggle-box">✓</span><span>O</span>
+              </div>
               <div class="called-col-list" id="called-col-O"></div>
             </div>
           </div>
@@ -1011,18 +992,26 @@
     }
 
     function syncColumnFilterUI() {
-      document.querySelectorAll("#column-filter-bar .col-pill").forEach(pill => {
-        const col = pill.dataset.col;
-        const cb = pill.querySelector("input");
-        const isChecked = activeCols.has(col);
-        cb.checked = isChecked;
-        pill.classList.toggle("active", isChecked);
-      });
-
       ["B", "I", "N", "G", "O"].forEach(col => {
         const colEl = document.querySelector(`.called-col[data-col="${col}"]`);
-        if (colEl) colEl.classList.toggle("col-disabled", !activeCols.has(col));
+        const isEnabled = activeCols.has(col);
+        if (colEl) {
+          colEl.classList.toggle("col-disabled", !isEnabled);
+          const header = colEl.querySelector(".called-col-header");
+          if (header) header.setAttribute("aria-pressed", String(isEnabled));
+        }
       });
+    }
+
+    function toggleColumn(col) {
+      if (activeCols.has(col)) {
+        if (activeCols.size <= 1) return;
+        activeCols.delete(col);
+      } else {
+        activeCols.add(col);
+      }
+      syncColumnFilterUI();
+      renderCallerUI();
     }
 
     function mulberry32(seed) {
@@ -1318,20 +1307,13 @@
       renderCallerUI();
     });
 
-    document.querySelectorAll("#column-filter-bar input[type='checkbox']").forEach(cb => {
-      cb.addEventListener("change", (e) => {
-        const col = e.target.value;
-        if (e.target.checked) {
-          activeCols.add(col);
-        } else {
-          if (activeCols.size <= 1) {
-            e.target.checked = true;
-            return;
-          }
-          activeCols.delete(col);
+    document.querySelectorAll(".called-col-header").forEach(header => {
+      header.addEventListener("click", () => toggleColumn(header.dataset.col));
+      header.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleColumn(header.dataset.col);
         }
-        syncColumnFilterUI();
-        renderCallerUI();
       });
     });
 
